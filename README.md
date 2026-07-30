@@ -1,4 +1,4 @@
-![bidire project banenr](./banner-main.svg)
+![bidire project banenr](./presentation/banner-main.svg)
 
 ---
 
