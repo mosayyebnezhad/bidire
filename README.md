@@ -1,86 +1,89 @@
-![bidire project banenr](./presentation/banner-main.svg)
+![Bidire Project Banner](./presentation/banner-main.svg)
+
+# Bidire
 
 **Bidire** is an experimental database project inspired by [Redis](https://github.com/redis), built from the ground up to explore database internals, server architecture, network protocols, storage engines, and data persistence.
 
 The goal is to create a lightweight, standalone database engine with a simple client-server architecture, a custom command protocol, and an extensible storage layer.
 
-Bidire is also a learning-oriented open-source project focused on understanding how databases work under the hood.
+Bidire is also a learning-oriented, open-source project focused on understanding how databases work under the hood.
 
-## activities on bidire:
+## Commands
 
-### set
+Bidire uses a custom command protocol with simple and intuitive commands.
 
+### 1. Set
 
-sample:
-```
-FOKON key value TTL_time_in_minue
-```
+Stores a key-value pair with a specified TTL (Time To Live).
 
-real:
-```
-FOKON user_11_name sara 1440 
+**Syntax:**
+```text
+FOKON key value ttl_in_minutes
 ```
 
-
-### get
-
-
-sample:
+**Example:**
+```text
+FOKON user:11:name sara 1440
 ```
+
+### 2. Get
+
+Retrieves the value associated with a key.
+
+**Syntax:**
+```text
 VIGIR key
 ```
 
-real:
-```
-VIGIR user_11_name
-```
-
-### bulk set
-
-
-sample:
-```
-SFOKON key1 value1 key1 value1 ... (mod 2)
+**Example:**
+```text
+VIGIR user:11:name
 ```
 
-real:
+### 3. Bulk Set
+
+Stores multiple key-value pairs in a single command.
+
+The number of arguments must be even, with each key followed by its corresponding value.
+
+**Syntax:**
+```text
+SFOKON key1 value1 key2 value2 ...
 ```
+
+**Example:**
+```text
 SFOKON user:11:name sara user:12:name alex
 ```
 
+### 4. Bulk Get
 
+Retrieves multiple values using their corresponding keys.
 
-
-### bulk get
-
-sample:
-```
+**Syntax:**
+```text
 SVIGIR key1 key2 ...
 ```
 
-real:
-```
-SVIGIR user_11_name user:12:name
-```
-
-
-
-
-### update ttl
-
-sample:
-```
-BOMON key1 TTL_time_in_minue
+**Example:**
+```text
+SVIGIR user:11:name user:12:name
 ```
 
+### 5. Update TTL
 
-real:
+Updates the expiration time of an existing key.
+
+**Syntax:**
+```text
+BOMON key ttl_in_minutes
 ```
-BOMON user_11_name 1200
+
+**Example:**
+```text
+BOMON user:11:name 1200
 ```
 
+---
 
-
-
-
-
+*Bidire is an evolving project. Its architecture, command set, and capabilities may change as development progresses.*
