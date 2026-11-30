@@ -1,16 +1,16 @@
-package tcp
+package tcpEngine
 
 import (
+	"bufio"
 	"fmt"
 	"io"
 	"log"
 	"net"
 )
 
-const C_PORT string = ":8686"
+func Start(C_PORT string) {
 
-func main() {
-
+	C_PORT = fmt.Sprintf(":%s", C_PORT)
 	listener, err := net.Listen("tcp", C_PORT)
 	if err != nil {
 		log.Fatal(err)
@@ -35,9 +35,27 @@ func handleConnection(conn net.Conn) {
 
 	log.Println("Client connected:", conn.RemoteAddr())
 
-	_, err := io.Copy(conn, conn)
-	if err != nil {
-		log.Println("connection:", err)
+	reader := bufio.NewReader(conn)
+
+	for {
+		message, err := reader.ReadString('\n')
+		if err != nil {
+			if err != io.EOF {
+				log.Println("read:", err)
+			}
+			break
+		}
+
+		fmt.Printf("Received from %s: %s", conn.RemoteAddr(), message)
+
+		tcpp := NewTcpProtocol(message)
+
+		loadMessage := tcpp.answer()
+		_, err = conn.Write([]byte(fmt.Sprintf("%s \n", loadMessage)))
+		if err != nil {
+			log.Println("write:", err)
+			break
+		}
 	}
 
 	log.Println("Client disconnected:", conn.RemoteAddr())

@@ -34,3 +34,8 @@ func (s *MemoryStore) Get(key string) ([]byte, bool) {
 
 	return value, true
 }
+
+func (s *MemoryStore) Showtrace() (map[string]Entry, bool) {
+
+	return s.data, true
+}

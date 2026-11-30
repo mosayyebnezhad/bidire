@@ -1,27 +1,12 @@
 package main
 
 import (
-	engine "bidire/src/service"
-	"fmt"
-	"time"
+	tcpEngine "bidire/src/delivery/tcp"
 )
 
 func main() {
+	tcpEngine.Start("8682")
 
-	// bidire := engine.MemoryStore{Data: map[string]engine.Entry{}}
-	bidire := engine.New(22)
-	bidire.Set("ali2", "reza morghabi", time.Second)
-
-	fmt.Println(bidire.Get("ali2"))
-	getebin, _ := bidire.TTLGet("ali2")
-	fmt.Println(getebin)
-
-	time.Sleep(time.Second)
-
-	fmt.Println(bidire.Get("ali2"))
-	getebin2, _ := bidire.TTLGet("ali2")
-	fmt.Println(getebin2)
-
-	// fmt.Println(bidire.Data)
+	// fmt.Println(strings.Fields("SFOKON user:11:name sara user:12:name alex"))
 
 }
