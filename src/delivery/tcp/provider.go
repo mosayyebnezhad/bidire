@@ -11,9 +11,9 @@ type provider struct {
 	command []string
 }
 
-func StartProviding(command []string) *provider {
+func StartProviding(command []string, engine *engine.MemoryStore) *provider {
 	return &provider{
-		engine:  engine.New(1),
+		engine:  engine,
 		command: command,
 	}
 }
@@ -29,7 +29,7 @@ func (p *provider) get() string {
 	data, ok := p.engine.Get(p.command[1])
 
 	if !ok {
-		return "error"
+		return "nil"
 	}
 	return string(data)
 }

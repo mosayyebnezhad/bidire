@@ -1,5 +1,7 @@
 package tcpEngine
 
+import engine "bidire/src/service"
+
 type tcpProto struct {
 	command string
 }
@@ -10,7 +12,7 @@ func NewTcpProtocol(message string) *tcpProto {
 	}
 }
 
-func (s *tcpProto) answer() string {
+func (s *tcpProto) answer(engine *engine.MemoryStore) string {
 
-	return s.mux()
+	return s.mux(engine)
 }

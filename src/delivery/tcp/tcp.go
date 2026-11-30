@@ -1,6 +1,7 @@
 package tcpEngine
 
 import (
+	engine "bidire/src/service"
 	"bufio"
 	"fmt"
 	"io"
@@ -8,7 +9,7 @@ import (
 	"net"
 )
 
-func Start(C_PORT string) {
+func Start(C_PORT string, engine *engine.MemoryStore) {
 
 	C_PORT = fmt.Sprintf(":%s", C_PORT)
 	listener, err := net.Listen("tcp", C_PORT)
@@ -26,11 +27,11 @@ func Start(C_PORT string) {
 			continue
 		}
 
-		go handleConnection(conn)
+		go handleConnection(conn, engine)
 	}
 }
 
-func handleConnection(conn net.Conn) {
+func handleConnection(conn net.Conn, engine *engine.MemoryStore) {
 	defer conn.Close()
 
 	log.Println("Client connected:", conn.RemoteAddr())
@@ -50,7 +51,7 @@ func handleConnection(conn net.Conn) {
 
 		tcpp := NewTcpProtocol(message)
 
-		loadMessage := tcpp.answer()
+		loadMessage := tcpp.answer(engine)
 		_, err = conn.Write([]byte(fmt.Sprintf("%s \n", loadMessage)))
 		if err != nil {
 			log.Println("write:", err)
