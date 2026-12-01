@@ -1,7 +1,7 @@
 package tcpEngine
 
 import (
-	"bidire/src/extention"
+	"bidire/src/libs"
 	engine "bidire/src/service"
 	"fmt"
 )
@@ -33,13 +33,14 @@ func (p *provider) get() string {
 	}
 	return string(data)
 }
+
 func (p *provider) set() string {
 	if len(p.command) < 3 {
 
 		return "error fields are empty"
 
 	}
-	ttl, ttlerr := extention.ParseTTL(p.command[3])
+	ttl, ttlerr := libs.ParseTTL(p.command[3])
 
 	if ttlerr != nil {
 		return "error"
@@ -51,12 +52,28 @@ func (p *provider) set() string {
 	fmt.Println(string(q), f, "ok")
 	return "set"
 }
+
 func (p *provider) mget() string {
 	// p.engine.MGet()
 	return "mget !!!"
 }
-func (p *provider) mset() string {
-	// p.engine.MSet()
 
-	return "mset !!!"
+func (p *provider) mset() string {
+
+	if len(p.command) < 3 {
+
+		return "error fields are empty"
+
+	}
+	lenOfcommands := len(p.command)
+
+	if (lenOfcommands-1)%2 != 0 {
+		return "len of input is not valid input must be mod of 2"
+	}
+
+	Newcommands := libs.StringArraytoMapStringByteIgnoreFirst(p.command)
+
+	p.engine.MSet(Newcommands)
+
+	return "set"
 }

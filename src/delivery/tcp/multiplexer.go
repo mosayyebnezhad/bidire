@@ -20,17 +20,17 @@ func (s *tcpProto) mux(engine *engine.MemoryStore) string {
 	case "vigir":
 		return provider.get()
 
-	case "SVIGIR":
+	case "svigir":
 		return provider.mget()
 
 	case "fokon":
 		return provider.set()
 
-	case "SFOKON":
+	case "sfokon":
 		return provider.mset()
 
 	default:
-		return "have error"
+		return "re try"
 	}
 
 }
