@@ -4,6 +4,7 @@ import (
 	"bidire/src/libs"
 	engine "bidire/src/service"
 	"fmt"
+	"strings"
 )
 
 type provider struct {
@@ -54,26 +55,42 @@ func (p *provider) set() string {
 }
 
 func (p *provider) mget() string {
-	// p.engine.MGet()
-	return "mget !!!"
+	if len(p.command) < 2 {
+		return "error: missing keys"
+	}
+
+	keys := p.command[1:]
+	answer := p.engine.MGet(keys...)
+
+	var output strings.Builder
+
+	for _, key := range keys {
+		value, ok := answer[key]
+
+		if !ok {
+			output.WriteString("(nil)")
+		} else {
+			output.Write(value)
+		}
+
+		output.WriteByte('\n')
+	}
+
+	return output.String()
 }
 
 func (p *provider) mset() string {
-
 	if len(p.command) < 3 {
-
 		return "error fields are empty"
-
-	}
-	lenOfcommands := len(p.command)
-
-	if (lenOfcommands-1)%2 != 0 {
-		return "len of input is not valid input must be mod of 2"
 	}
 
-	Newcommands := libs.StringArraytoMapStringByteIgnoreFirst(p.command)
+	if (len(p.command)-1)%2 != 0 {
+		return "invalid input: expected key-value pairs"
+	}
 
-	p.engine.MSet(Newcommands)
+	commands := libs.StringArrayToMapStringByteIgnoreFirst(p.command)
+
+	p.engine.MSet(commands)
 
 	return "set"
 }
