@@ -94,3 +94,19 @@ func (p *provider) mset() string {
 
 	return "set"
 }
+
+func (p *provider) getTtlTime() string {
+
+	if len(p.command) != 2 {
+
+		return "error on fields "
+
+	}
+	data, ok := p.engine.TTLGet(p.command[1])
+
+	if !ok {
+		return "nil"
+	}
+
+	return data.String()
+}

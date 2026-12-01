@@ -23,6 +23,9 @@ func (s *tcpProto) mux(engine *engine.MemoryStore) string {
 	case "svigir":
 		return provider.mget()
 
+	case "bomon":
+		return provider.getTtlTime()
+
 	case "fokon":
 		return provider.set()
 
