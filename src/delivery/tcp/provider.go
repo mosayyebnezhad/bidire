@@ -35,7 +35,7 @@ func (p *provider) get() string {
 }
 
 func (p *provider) set() string {
-	if len(p.command) < 3 {
+	if len(p.command) < 4 {
 
 		return "error fields are empty"
 
@@ -43,7 +43,7 @@ func (p *provider) set() string {
 	ttl, ttlerr := libs.ParseTTL(p.command[3])
 
 	if ttlerr != nil {
-		return "error"
+		return "on set in provider have error"
 	}
 
 	p.engine.Set(p.command[1], p.command[2], ttl)
